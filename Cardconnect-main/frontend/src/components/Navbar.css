@@ -1,0 +1,252 @@
+/* Navbar Base */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  /* ✅ Changed from transparent to solid white */
+  background: #ffffff;
+  padding: 0.6rem 1rem;
+  /* ✅ Updated shadow for a solid navbar */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Container */
+.nav-container {
+  /* ✅ Removed all glassmorphism properties (background, backdrop-filter, border, border-radius) */
+  max-width: 1200px; /* Centered container */
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  transition: all 0.3s ease;
+}
+
+/* Logo */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: -10px;
+  transition: transform 0.3s ease;
+  z-index: 10;
+}
+.nav-logo:hover {
+  transform: scale(1.05);
+}
+.logo-img {
+  width: 140px;
+  height: 48px;
+  object-fit: contain;
+}
+
+/* Menu */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+}
+
+.nav-link {
+  text-decoration: none;
+  /* ✅ Changed text color to dark grey */
+  color: #333333;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  /* ✅ Updated hover to be a standard blue text */
+  color: #007bff;
+  background: transparent;
+  transform: translateY(-2px);
+}
+
+/* Profile Link */
+.nav-profile {
+  display: flex;
+  align-items: center;
+  /* ✅ Removed light background */
+  background: transparent;
+  padding: 8px 14px;
+  border-radius: 12px;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.nav-profile:hover {
+  /* ✅ Added a light grey background on hover */
+  background: #f4f4f4;
+  transform: translateY(-1px);
+}
+
+.profile-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4b6cb7, #182848);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.profile-name {
+  /* ✅ Changed text color to dark */
+  color: #333333;
+  font-weight: 600;
+  font-size: 0.95rem;
+  /* ✅ Removed text-shadow */
+}
+
+/* Divider */
+.nav-divider {
+  height: 25px;
+  width: 1px;
+  /* ✅ Changed divider color to light grey */
+  background: #e0e0e0;
+  margin: 0 10px;
+}
+
+/* Buttons (e.g., Register) */
+.nav-button {
+  /* ✅ Changed to solid blue to match image */
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.nav-button:hover {
+  /* ✅ Darker blue on hover */
+  background: #0056b3;
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+/* Logout Button */
+.nav-logout {
+  background: linear-gradient(135deg, #ff4b5c, #d92b3f);
+  font-weight: 600;
+}
+.nav-logout:hover {
+  background: linear-gradient(135deg, #e04350, #c92f3a);
+  box-shadow: 0 4px 12px rgba(255, 75, 92, 0.4);
+}
+
+/* Hamburger for mobile */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 10;
+}
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  /* ✅ Changed hamburger icon to dark */
+  background: #333333;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* --- MOBILE VIEW --- */
+@media (max-width: 900px) {
+  .nav-container {
+    padding: 0.8rem 1.5rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    order: 3;
+    margin-top: 1rem;
+    padding: 1rem;
+    gap: 5px;
+    /* ✅ Changed mobile menu to solid white */
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 15px;
+    /* ✅ Added shadow to mobile menu */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .nav-menu.show {
+    display: flex;
+  }
+
+  .nav-item {
+    width: 100%;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 12px;
+    text-align: center;
+    width: 100%;
+  }
+  .nav-link:hover {
+    background: #f4f4f4;
+    color: #007bff;
+    transform: none;
+  }
+
+  .nav-profile {
+    justify-content: center;
+    background: #f9f9f9;
+  }
+
+  .nav-button,
+  .nav-logout {
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .nav-divider {
+    display: none;
+  }
+
+  .hamburger.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+}
